@@ -1,0 +1,932 @@
+# Create Design Kit
+
+POST https://services.leadconnectorhq.com/brand-boards/locations/{locationId}/design-kits
+
+Create a design kit for a location
+
+## Authentication
+
+**Scopes:** brand-boards/design-kit.write
+
+**Auth Methods:** OAuth Access Token, Private Integration Token
+
+**Token Types:** Sub-Account Token
+
+## Parameters
+
+### Header Parameters
+
+| Name | Type | Required | Description |
+|------|------|----------|-------------|
+| `Version` | string | Yes | API Version |
+
+### Path Parameters
+
+| Name | Type | Required | Description |
+|------|------|----------|-------------|
+| `locationId` | string | Yes | ID of the location where the design kit will be created. |
+
+## OpenAPI Specification
+
+```json
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "HighLevel API",
+    "version": "2021-07-28"
+  },
+  "servers": [
+    {
+      "url": "https://services.leadconnectorhq.com"
+    }
+  ],
+  "paths": {
+    "/brand-boards/locations/{locationId}/design-kits": {
+      "post": {
+        "summary": "Create Design Kit",
+        "operationId": "createDesignKit",
+        "description": "Create a design kit for a location",
+        "parameters": [
+          {
+            "name": "locationId",
+            "required": true,
+            "in": "path",
+            "description": "ID of the location where the design kit will be created.",
+            "schema": {
+              "example": "oHJiAh0wDG3BzmzACVD6",
+              "type": "string"
+            }
+          },
+          {
+            "name": "Version",
+            "in": "header",
+            "description": "API Version",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "v3"
+              ],
+              "example": "v3"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateDesignKitPublicV3BodyDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateDesignKitPublicV3ResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadRequestDTO"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedDTO"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The token does not have access to this location",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvalidLocationDTO"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotFoundDTO"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnprocessableDTO"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "Location-Access": [
+              "brand-boards/design-kit.write"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearer": {
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "name": "Authorization",
+        "in": "header",
+        "description": "Use the Access Token generated with user type as Sub-Account (OR) Private Integration Token of Sub-Account.",
+        "type": "http"
+      },
+      "Location-Access": {
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "name": "Authorization",
+        "in": "header",
+        "description": "Use the Access Token generated with user type as Sub-Account (OR) Private Integration Token of Sub-Account.",
+        "type": "http"
+      },
+      "Location-Access-Only": {
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "name": "Authorization",
+        "in": "header",
+        "description": "Use the Access Token generated with user type as Sub-Account.",
+        "type": "http"
+      },
+      "Agency-Access": {
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "name": "Authorization",
+        "in": "header",
+        "description": "Use the Access Token generated with user type as Agency (OR) Private Integration Token of Agency.",
+        "type": "http"
+      },
+      "Agency-Access-Only": {
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "name": "Authorization",
+        "in": "header",
+        "description": "Use the Access Token generated with user type as Agency.",
+        "type": "http"
+      }
+    },
+    "schemas": {
+      "CreateDesignKitPublicV3BodyDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Display name for the design kit.",
+            "example": "My Design Kit"
+          },
+          "logos": {
+            "description": "Logos to include in the design kit.",
+            "example": [
+              {
+                "url": "https://storage.googleapis.com/bucket/logos/my-logo.png",
+                "label": "Primary Logo"
+              }
+            ],
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Identifier of an existing logo. Include it to update the same logo; omit it to add a new one.",
+                  "example": "6a1d1e5db5ef0dfa799ed3c9"
+                },
+                "url": {
+                  "type": "string",
+                  "description": "Publicly accessible URL of the logo image.",
+                  "example": "https://storage.googleapis.com/bucket/logos/my-logo.png"
+                },
+                "label": {
+                  "type": "string",
+                  "description": "Display name for the logo.",
+                  "example": "Primary Logo"
+                }
+              },
+              "required": [
+                "url",
+                "label"
+              ],
+              "title": "DesignKitLogoV3Dto"
+            }
+          },
+          "colors": {
+            "description": "Colors to include in the design kit.",
+            "example": [
+              {
+                "value": "#FF5733",
+                "label": "Brand Orange"
+              }
+            ],
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Identifier of an existing color. Include it to update the same color; omit it to add a new one.",
+                  "example": "6a1d1e5db5ef0dfa799ed3c9"
+                },
+                "value": {
+                  "type": "string",
+                  "description": "Hex color value. Accepts 3, 4, 6, or 8 hex digits with an optional leading `#`. The 4- and 8-digit forms include an alpha channel (e.g. `#F00F`, `#FF5733FF`). When updating an existing color, copy the `hexa` field from a previous response to keep the alpha channel — using `hex` will drop the alpha.",
+                  "example": "#FF5733"
+                },
+                "label": {
+                  "type": "string",
+                  "description": "Display name for the color.",
+                  "example": "Brand Orange"
+                }
+              },
+              "required": [
+                "value",
+                "label"
+              ],
+              "title": "DesignKitColorV3Dto"
+            }
+          },
+          "fonts": {
+            "description": "Fonts to include in the design kit.",
+            "example": [
+              {
+                "font": "Montserrat",
+                "fallback": "sans-serif",
+                "label": "Heading Font"
+              }
+            ],
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Identifier of an existing font. Include it to update the same font; omit it to add a new one.",
+                  "example": "6a1d1e5db5ef0dfa799ed3c9"
+                },
+                "font": {
+                  "type": "string",
+                  "description": "Primary font family name.",
+                  "example": "Montserrat"
+                },
+                "fallback": {
+                  "type": "string",
+                  "description": "Fallback font family used when the primary is unavailable.",
+                  "example": "sans-serif"
+                },
+                "label": {
+                  "type": "string",
+                  "description": "Display name for the font.",
+                  "example": "Heading Font"
+                }
+              },
+              "required": [
+                "font",
+                "fallback",
+                "label"
+              ],
+              "title": "DesignKitFontV3Dto"
+            }
+          },
+          "type": {
+            "type": "string",
+            "description": "How the design kit should be initialized. Use `blank` for an empty kit, or `url` to extract branding from a website (requires `url`).",
+            "enum": [
+              "blank",
+              "url"
+            ],
+            "example": "blank"
+          },
+          "url": {
+            "type": "string",
+            "description": "Website URL to extract branding from. Required when `type` is `url`.",
+            "example": "https://example.com"
+          }
+        },
+        "title": "CreateDesignKitPublicV3BodyDto"
+      },
+      "CreateDesignKitPublicV3ResponseDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Unique identifier of the design kit.",
+            "example": "507f1f77bcf86cd799439011"
+          },
+          "name": {
+            "type": "string",
+            "description": "Display name of the design kit.",
+            "example": "My Design Kit"
+          },
+          "isDefault": {
+            "type": "boolean",
+            "description": "Whether this is the default design kit for the location.",
+            "example": false
+          },
+          "createdAt": {
+            "type": "string",
+            "description": "ISO 8601 timestamp of when the design kit was created.",
+            "example": "2024-01-05T12:00:00.000Z"
+          },
+          "updatedAt": {
+            "type": "string",
+            "description": "ISO 8601 timestamp of when the design kit was last updated.",
+            "example": "2024-01-05T12:00:00.000Z"
+          },
+          "locationId": {
+            "type": "string",
+            "description": "ID of the location that owns the design kit.",
+            "example": "oHJiAh0wDG3BzmzACVD6"
+          },
+          "deleted": {
+            "type": "boolean",
+            "description": "Whether the design kit has been soft-deleted.",
+            "example": false
+          },
+          "logos": {
+            "description": "Logos belonging to the design kit.",
+            "example": [
+              {
+                "id": "6a1d1e5db5ef0dfa799ed3c9",
+                "url": "https://storage.googleapis.com/bucket/logos/my-logo.png",
+                "label": "Primary Logo"
+              }
+            ],
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Identifier of an existing logo. Include it to update the same logo; omit it to add a new one.",
+                  "example": "6a1d1e5db5ef0dfa799ed3c9"
+                },
+                "url": {
+                  "type": "string",
+                  "description": "Publicly accessible URL of the logo image.",
+                  "example": "https://storage.googleapis.com/bucket/logos/my-logo.png"
+                },
+                "label": {
+                  "type": "string",
+                  "description": "Display name for the logo.",
+                  "example": "Primary Logo"
+                }
+              },
+              "required": [
+                "url",
+                "label"
+              ],
+              "title": "DesignKitLogoV3Dto"
+            }
+          },
+          "colors": {
+            "description": "Colors belonging to the design kit.",
+            "example": [
+              {
+                "id": "6a1d1e5db5ef0dfa799ed3ca",
+                "hex": "#FF5733",
+                "hexa": "#FF5733FF",
+                "rgb": "rgb(255, 87, 51)",
+                "rgba": "rgba(255, 87, 51, 1)",
+                "label": "Brand Orange"
+              }
+            ],
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Unique identifier of the color.",
+                  "example": "6a1d1e5db5ef0dfa799ed3c9"
+                },
+                "hex": {
+                  "type": "string",
+                  "description": "6-digit hex representation of the color, without alpha.",
+                  "example": "#FF5733"
+                },
+                "hexa": {
+                  "type": "string",
+                  "description": "8-digit hex representation of the color, including the alpha channel.",
+                  "example": "#FF5733FF"
+                },
+                "rgb": {
+                  "type": "string",
+                  "description": "RGB representation of the color.",
+                  "example": "rgb(255, 87, 51)"
+                },
+                "rgba": {
+                  "type": "string",
+                  "description": "RGBA representation of the color, including the alpha channel.",
+                  "example": "rgba(255, 87, 51, 1)"
+                },
+                "label": {
+                  "type": "string",
+                  "description": "Display name for the color.",
+                  "example": "Brand Orange"
+                }
+              },
+              "required": [
+                "hex",
+                "hexa",
+                "rgb",
+                "rgba",
+                "label"
+              ],
+              "title": "DesignKitColorV3OutputDto"
+            }
+          },
+          "fonts": {
+            "description": "Fonts belonging to the design kit.",
+            "example": [
+              {
+                "id": "6a1d1e5db5ef0dfa799ed3cb",
+                "font": "Montserrat",
+                "fallback": "sans-serif",
+                "label": "Heading Font"
+              }
+            ],
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Identifier of an existing font. Include it to update the same font; omit it to add a new one.",
+                  "example": "6a1d1e5db5ef0dfa799ed3c9"
+                },
+                "font": {
+                  "type": "string",
+                  "description": "Primary font family name.",
+                  "example": "Montserrat"
+                },
+                "fallback": {
+                  "type": "string",
+                  "description": "Fallback font family used when the primary is unavailable.",
+                  "example": "sans-serif"
+                },
+                "label": {
+                  "type": "string",
+                  "description": "Display name for the font.",
+                  "example": "Heading Font"
+                }
+              },
+              "required": [
+                "font",
+                "fallback",
+                "label"
+              ],
+              "title": "DesignKitFontV3Dto"
+            }
+          },
+          "traceId": {
+            "type": "string",
+            "description": "Trace identifier for the request, useful for debugging and support.",
+            "example": "019e4ef5-a65e-4198-8cf9-8e93dca9bda4"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "isDefault",
+          "createdAt",
+          "updatedAt",
+          "locationId",
+          "deleted"
+        ],
+        "title": "CreateDesignKitPublicV3ResponseDto"
+      },
+      "BadRequestDTO": {
+        "type": "object",
+        "properties": {
+          "statusCode": {
+            "type": "number",
+            "example": 400
+          },
+          "message": {
+            "type": "string",
+            "example": "Bad Request"
+          }
+        },
+        "title": "BadRequestDTO"
+      },
+      "UnauthorizedDTO": {
+        "type": "object",
+        "properties": {
+          "statusCode": {
+            "type": "number",
+            "example": 401
+          },
+          "message": {
+            "type": "string",
+            "example": "Invalid token: access token is invalid"
+          },
+          "error": {
+            "type": "string",
+            "example": "Unauthorized"
+          }
+        },
+        "title": "UnauthorizedDTO"
+      },
+      "InvalidLocationDTO": {
+        "type": "object",
+        "properties": {
+          "statusCode": {
+            "type": "number",
+            "description": "HTTP status code for invalid location access",
+            "example": 403
+          },
+          "message": {
+            "type": "string",
+            "description": "Error message describing the location access failure",
+            "example": "The token does not have access to this location"
+          }
+        },
+        "title": "InvalidLocationDTO"
+      },
+      "NotFoundDTO": {
+        "type": "object",
+        "properties": {
+          "statusCode": {
+            "type": "number",
+            "description": "HTTP status code for not found",
+            "example": 404
+          },
+          "message": {
+            "type": "string",
+            "description": "Error message describing the not found failure",
+            "example": "Not Found"
+          },
+          "error": {
+            "type": "string",
+            "description": "Error type identifier",
+            "example": "The requested resource was not found"
+          }
+        },
+        "title": "NotFoundDTO"
+      },
+      "UnprocessableDTO": {
+        "type": "object",
+        "properties": {
+          "statusCode": {
+            "type": "number",
+            "example": 422
+          },
+          "message": {
+            "example": [
+              "Unprocessable Entity"
+            ],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "error": {
+            "type": "string",
+            "example": "Unprocessable Entity"
+          }
+        },
+        "title": "UnprocessableDTO"
+      }
+    }
+  }
+}
+```
+
+## Code Examples
+
+**cURL**
+
+```bash
+curl -L -X POST 'https://services.leadconnectorhq.com/brand-boards/locations/<locationId>/design-kits' \
+  -H 'Authorization: Bearer <TOKEN>' \
+  -H 'Version: v3' \
+  -H 'Content-Type: application/json' \
+  --data-raw '{
+  "name": "My Design Kit",
+  "logos": [
+    {
+      "url": "https://storage.googleapis.com/bucket/logos/my-logo.png",
+      "label": "Primary Logo"
+    }
+  ],
+  "colors": [
+    {
+      "value": "#FF5733",
+      "label": "Brand Orange"
+    }
+  ],
+  "fonts": [
+    {
+      "font": "Montserrat",
+      "fallback": "sans-serif",
+      "label": "Heading Font"
+    }
+  ],
+  "type": "blank",
+  "url": "https://example.com"
+}'
+```
+
+**Node.js**
+
+```javascript
+const options = {
+  method: 'POST',
+  headers: {
+    Authorization: 'Bearer <TOKEN>',
+    Version: 'v3',
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+      "name": "My Design Kit",
+      "logos": [
+        {
+          "url": "https://storage.googleapis.com/bucket/logos/my-logo.png",
+          "label": "Primary Logo"
+        }
+      ],
+      "colors": [
+        {
+          "value": "#FF5733",
+          "label": "Brand Orange"
+        }
+      ],
+      "fonts": [
+        {
+          "font": "Montserrat",
+          "fallback": "sans-serif",
+          "label": "Heading Font"
+        }
+      ],
+      "type": "blank",
+      "url": "https://example.com"
+  })
+};
+
+try {
+  const response = await fetch('https://services.leadconnectorhq.com/brand-boards/locations/<locationId>/design-kits', options);
+  const data = await response.json();
+  console.log(data);
+} catch (error) {
+  console.error(error);
+}
+```
+
+**Python**
+
+```python
+import requests
+
+url = "https://services.leadconnectorhq.com/brand-boards/locations/{locationId}/design-kits"
+
+headers = {
+    "Authorization": "Bearer <TOKEN>",
+    "Version": "v3"
+}
+
+payload = {
+    "name": "My Design Kit",
+    "logos": [
+        {
+            "url": "https://storage.googleapis.com/bucket/logos/my-logo.png",
+            "label": "Primary Logo"
+        }
+    ],
+    "colors": [
+        {
+            "value": "#FF5733",
+            "label": "Brand Orange"
+        }
+    ],
+    "fonts": [
+        {
+            "font": "Montserrat",
+            "fallback": "sans-serif",
+            "label": "Heading Font"
+        }
+    ],
+    "type": "blank",
+    "url": "https://example.com"
+}
+
+response = requests.post(url, json=payload, headers=headers)
+print(response.json())
+```
+
+**PHP**
+
+```php
+<?php
+$curl = curl_init();
+
+curl_setopt_array($curl, [
+  CURLOPT_URL => 'https://services.leadconnectorhq.com/brand-boards/locations/<locationId>/design-kits',
+  CURLOPT_RETURNTRANSFER => true,
+  CURLOPT_CUSTOMREQUEST => 'POST',
+  CURLOPT_HTTPHEADER => [
+    'Authorization: Bearer <TOKEN>',
+    'Version: v3',
+    'Content-Type: application/json',
+  ],
+  CURLOPT_POSTFIELDS => '{
+  "name": "My Design Kit",
+  "logos": [
+    {
+      "url": "https://storage.googleapis.com/bucket/logos/my-logo.png",
+      "label": "Primary Logo"
+    }
+  ],
+  "colors": [
+    {
+      "value": "#FF5733",
+      "label": "Brand Orange"
+    }
+  ],
+  "fonts": [
+    {
+      "font": "Montserrat",
+      "fallback": "sans-serif",
+      "label": "Heading Font"
+    }
+  ],
+  "type": "blank",
+  "url": "https://example.com"
+}',
+]);
+
+$response = curl_exec($curl);
+curl_close($curl);
+echo $response;
+```
+
+**Java**
+
+```java
+HttpResponse<String> response = Unirest
+  .post("https://services.leadconnectorhq.com/brand-boards/locations/<locationId>/design-kits")
+  .header("Authorization", "Bearer <TOKEN>")
+  .header("Version", "v3")
+  .header("Content-Type", "application/json")
+  .body("{\"name\":\"My Design Kit\",\"logos\":[{\"url\":\"https://storage.googleapis.com/bucket/logos/my-logo.png\",\"label\":\"Primary Logo\"}],\"colors\":[{\"value\":\"#FF5733\",\"label\":\"Brand Orange\"}],\"fonts\":[{\"font\":\"Montserrat\",\"fallback\":\"sans-serif\",\"label\":\"Heading Font\"}],\"type\":\"blank\",\"url\":\"https://example.com\"}")
+  .asString();
+```
+
+**Go**
+
+```go
+package main
+
+import (
+  "fmt"
+  "net/http"
+  "io"
+  "strings"
+)
+
+func main() {
+  url := "https://services.leadconnectorhq.com/brand-boards/locations/<locationId>/design-kits"
+  payload := strings.NewReader(`{
+  "name": "My Design Kit",
+  "logos": [
+    {
+      "url": "https://storage.googleapis.com/bucket/logos/my-logo.png",
+      "label": "Primary Logo"
+    }
+  ],
+  "colors": [
+    {
+      "value": "#FF5733",
+      "label": "Brand Orange"
+    }
+  ],
+  "fonts": [
+    {
+      "font": "Montserrat",
+      "fallback": "sans-serif",
+      "label": "Heading Font"
+    }
+  ],
+  "type": "blank",
+  "url": "https://example.com"
+}`)
+  req, _ := http.NewRequest("POST", url, payload)
+  req.Header.Add("Authorization", "Bearer <TOKEN>")
+  req.Header.Add("Version", "v3")
+
+  res, _ := http.DefaultClient.Do(req)
+  defer res.Body.Close()
+  body, _ := io.ReadAll(res.Body)
+  fmt.Println(string(body))
+}
+```
+
+**Ruby**
+
+```ruby
+require 'uri'
+require 'net/http'
+
+url = URI("https://services.leadconnectorhq.com/brand-boards/locations/<locationId>/design-kits")
+
+http = Net::HTTP.new(url.host, url.port)
+http.use_ssl = true
+
+request = Net::HTTP::Post.new(url)
+request["Authorization"] = "Bearer <TOKEN>"
+request["Version"] = "v3"
+request["Content-Type"] = "application/json"
+request.body = '{
+  "name": "My Design Kit",
+  "logos": [
+    {
+      "url": "https://storage.googleapis.com/bucket/logos/my-logo.png",
+      "label": "Primary Logo"
+    }
+  ],
+  "colors": [
+    {
+      "value": "#FF5733",
+      "label": "Brand Orange"
+    }
+  ],
+  "fonts": [
+    {
+      "font": "Montserrat",
+      "fallback": "sans-serif",
+      "label": "Heading Font"
+    }
+  ],
+  "type": "blank",
+  "url": "https://example.com"
+}'
+
+response = http.request(request)
+puts response.read_body
+```
+
+**PowerShell**
+
+```powershell
+$headers = @{
+  "Authorization" = "Bearer <TOKEN>"
+  "Version" = "v3"
+}
+
+$body = '{
+  "name": "My Design Kit",
+  "logos": [
+    {
+      "url": "https://storage.googleapis.com/bucket/logos/my-logo.png",
+      "label": "Primary Logo"
+    }
+  ],
+  "colors": [
+    {
+      "value": "#FF5733",
+      "label": "Brand Orange"
+    }
+  ],
+  "fonts": [
+    {
+      "font": "Montserrat",
+      "fallback": "sans-serif",
+      "label": "Heading Font"
+    }
+  ],
+  "type": "blank",
+  "url": "https://example.com"
+}'
+
+$response = Invoke-RestMethod -Uri 'https://services.leadconnectorhq.com/brand-boards/locations/<locationId>/design-kits' -Method 'POST' -Headers $headers -Body $body -ContentType 'application/json'
+$response | ConvertTo-Json
+```
